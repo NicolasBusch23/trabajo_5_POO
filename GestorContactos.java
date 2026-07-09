@@ -115,4 +115,56 @@ public class GestorContactos {
         }
     }
 
+    // DELETE: Borrar un contacto de la lista
+    public String eliminarContacto(String nombreBuscar) throws IOException {
+        File archivo = new File(ARCHIVO_PRINCIPAL);
+        if (!archivo.exists()) return "El archivo de contactos no existe.";
+
+        boolean encontrado = false;
+        try (RandomAccessFile raf = new RandomAccessFile(archivo, "rw")) {
+            while (raf.getFilePointer() < raf.length()) {
+                String lineaString = raf.readLine();
+                if (lineaString == null) continue;
+                String[] datosSeparados = lineaString.split("!");
+                if (datosSeparados[0].equalsIgnoreCase(nombreBuscar)) {
+                    encontrado = true;
+                    break;
+                }
+            }
+
+            if (encontrado) {
+                File archivoTemp = new File(ARCHIVO_TEMPORAL);
+                try (RandomAccessFile tmpraf = new RandomAccessFile(archivoTemp, "rw")) {
+                    raf.seek(0);
+                    while (raf.getFilePointer() < raf.length()) {
+                        String lineaString = raf.readLine();
+                        if (lineaString == null) continue;
+
+                        int indiceSeparador = lineaString.indexOf('!');
+                        String nombre = lineaString.substring(0, indiceSeparador);
+
+                        if (nombre.equalsIgnoreCase(nombreBuscar)) {
+                            continue; // Omitir para eliminar
+                        }
+
+                        tmpraf.writeBytes(lineaString);
+                        tmpraf.writeBytes(System.lineSeparator());
+                    }
+
+                    raf.seek(0);
+                    tmpraf.seek(0);
+                    while (tmpraf.getFilePointer() < tmpraf.length()) {
+                        raf.writeBytes(tmpraf.readLine());
+                        raf.writeBytes(System.lineSeparator());
+                    }
+                    raf.setLength(tmpraf.length());
+                }
+                archivoTemp.delete();
+                return "¡Contacto eliminado con éxito!";
+            } else {
+                return "El nombre ingresado no existe en los registros.";
+            }
+        }
+    }
+
 }
