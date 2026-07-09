@@ -63,7 +63,7 @@ public class GestorContactos {
         return listaContactos;
     }
 
-   // UPDATE: Actualizar el número de un contacto existente
+    // UPDATE: Actualizar el número de un contacto existente
     public String actualizarContacto(String nombreBuscar, long nuevoTelefono) throws IOException {
         File archivo = new File(ARCHIVO_PRINCIPAL);
         if (!archivo.exists()) return "El archivo de contactos no existe todavía.";
@@ -114,6 +114,5 @@ public class GestorContactos {
             }
         }
     }
-
 
 }
