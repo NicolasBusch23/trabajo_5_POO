@@ -7,7 +7,7 @@ public class VentanaContactos extends JFrame {
     private JTextField txtNombre, txtTelefono;
     private JTextArea txtAreaListado;
     private JButton btnCrear, btnLeer, btnActualizar, btnEliminar, btnLimpiar, btnSalir;
-    private GestorContactos gestor;
+    private final GestorContactos gestor;
 
     public VentanaContactos() {
         gestor = new GestorContactos();
