@@ -55,27 +55,13 @@ public class VentanaContactos extends JFrame {
         btnLeer = new JButton("Leer");
         btnActualizar = new JButton("Actualizar");
         btnEliminar = new JButton("Eliminar");
-        
-        filaCRUD.add(btnCrear);
-        filaCRUD.add(btnLeer);
-        filaCRUD.add(btnActualizar);
-        filaCRUD.add(btnEliminar);
 
         // Fila 2: Botones Auxiliares (Limpiar, Salir)
         JPanel filaAuxiliar = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
         btnLimpiar = new JButton("Limpiar");
         btnSalir = new JButton("Salir");
-        
-        filaAuxiliar.add(btnLimpiar);
-        filaAuxiliar.add(btnSalir);
 
-        // Añadimos ambas filas al contenedor Sur
-        panelContenedorBotones.add(filaCRUD);
-        panelContenedorBotones.add(filaAuxiliar);
-        
-        add(panelContenedorBotones, BorderLayout.SOUTH);
-
-        // --- Controladores de Eventos (Acciones de Botones) ---
+        // --- Controladores de Eventos (Acciones de Botones) - PRIMERO ANTES DE AGREGAR A PANELES ---
         
         // CREAR
         btnCrear.addActionListener(e -> {
@@ -175,10 +161,27 @@ public class VentanaContactos extends JFrame {
         });
 
         // LIMPIAR
-        btnLimpiar.addActionListener(e -> limpiarCampos());
+        btnLimpiar.addActionListener(e -> {
+            limpiarCampos();
+        });
 
         // SALIR
         btnSalir.addActionListener(e -> System.exit(0));
+
+        // === AHORA AGREGAMOS LOS BOTONES A LOS PANELES ===
+        filaCRUD.add(btnCrear);
+        filaCRUD.add(btnLeer);
+        filaCRUD.add(btnActualizar);
+        filaCRUD.add(btnEliminar);
+        
+        filaAuxiliar.add(btnLimpiar);
+        filaAuxiliar.add(btnSalir);
+
+        // Añadimos ambas filas al contenedor Sur
+        panelContenedorBotones.add(filaCRUD);
+        panelContenedorBotones.add(filaAuxiliar);
+        
+        add(panelContenedorBotones, BorderLayout.SOUTH);
 
         // Carga inicial al abrir la aplicación
         actualizarPantalla();
